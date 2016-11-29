@@ -6,3 +6,5 @@ That template must be running the VMWare tools, as we first clone it to a templa
  * `/etc/udev/rules.d/70-persistent-net.rules`
  * `/etc/sysconfig/network-scripts/ifcfg-eth*`
 * The NIC on the template should be attached to a distributed switch, not a standard switch. The VLAN doesn't matter as you can override that during customization
+* make sure `perl` is installed
+* Disable SELinux (your cookbook can enable it later, but it seems to cause problems with configuring)
