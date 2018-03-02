@@ -2,6 +2,11 @@
 require 'rbvmomi'
 
 class KnifeVspherePlugin
+  # If you pass `--cplugin-data` on the CLI then when this class is instantiated we'll set the
+  # `data` variable with that value (e.g. yourclass.data = whatyoupassed. It can be whatever you want.
+  #  A password, JSON, path to a file, base64 encoded XML. You're just going to be responsible for 
+  # decoding and making sense of it. In this example it's a path to a file containing JSON that the plugin will
+  # parse and then use to fill out the new specification.
   attr_accessor :data # rather than defining a data= method
 
   def customize_clone_spec(src_config, clone_spec)
